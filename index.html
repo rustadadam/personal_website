@@ -26,7 +26,7 @@
 <style>
   :root{
     --bg:#0d0b09; --bg2:#16120e; --line:rgba(230,178,92,0.14);
-    --text:#f3ece1; --muted:#a89683; --faint:#6f6555;
+    --text:#f3ece1; --muted:#a89683; --faint:#857966;
     --gold:#e6b25c; --rose:#e0876b; --glow:230,178,92; --glow2:224,135,107;
   }
   *{box-sizing:border-box;}
@@ -63,6 +63,10 @@
   .inline-link:hover{border-color:var(--gold);}
   .pill-toggle{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:10px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .3s,color .3s;}
   .pill-toggle:hover{border-color:var(--gold);color:var(--gold);}
+  /* ── Keyboard access: a skip link that appears on focus, and a visible focus ring ── */
+  .skip-link{position:fixed;left:16px;top:-64px;z-index:50;background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:100px;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:top .2s;}
+  .skip-link:focus{top:16px;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
   /* Draft entries only render with ?drafts in the address; outline them so they read as unfinished. */
   .is-draft{outline:1px dashed var(--rose);outline-offset:6px;}
 
@@ -168,6 +172,7 @@
 </style>
 </helmet>
 <div ref="{{ rootRef }}" style="position:relative;background:var(--bg);color:var(--text);font-family:'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased;">
+  <a href="#about" class="skip-link">Skip to content</a>
 
   <!-- ══ THE DESCENT: sky plate + ridge + treeline, three parallax speeds ══ -->
   <div id="bg-wrap">
@@ -732,9 +737,9 @@ class Component extends DCLogic {
   // palette definitions shared by both apply + lerp
   _palettes(){
     return {
-      'Warm Cosmos':{bg:[13,11,9],   bg2:[22,18,14], text:[243,236,225],muted:[168,150,131],faint:[111,101,85], gold:[230,178,92], rose:[224,135,107],glow:[230,178,92]},
-      'Cool Nebula': {bg:[8,10,15],   bg2:[15,19,27], text:[233,237,245],muted:[139,148,168],faint:[86,96,122],  gold:[143,182,232],rose:[167,155,236],glow:[143,182,232]},
-      'Golden Dawn': {bg:[14,10,6],   bg2:[26,19,11], text:[246,238,222],muted:[182,161,129],faint:[122,103,72], gold:[241,192,105],rose:[239,159,111],glow:[241,192,105]},
+      'Warm Cosmos':{bg:[13,11,9],   bg2:[22,18,14], text:[243,236,225],muted:[168,150,131],faint:[133,121,102], gold:[230,178,92], rose:[224,135,107],glow:[230,178,92]},
+      'Cool Nebula': {bg:[8,10,15],   bg2:[15,19,27], text:[233,237,245],muted:[139,148,168],faint:[109,122,155], gold:[143,182,232],rose:[167,155,236],glow:[143,182,232]},
+      'Golden Dawn': {bg:[14,10,6],   bg2:[26,19,11], text:[246,238,222],muted:[182,161,129],faint:[142,119,84], gold:[241,192,105],rose:[239,159,111],glow:[241,192,105]},
     };
   }
 

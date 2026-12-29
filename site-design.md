@@ -182,8 +182,9 @@ only. Do not brighten the middle of the plate.
   body copy at Connect dropped below 4.5:1. A dark amber still reads warm. Verified by
   hiding all copy, screenshotting the bare background and measuring each text run
   against what sits behind it: 33 AA failures on the old site, 32 now, zero elements
-  that passed before and fail now. The remaining failures are the deliberately faint
-  monospace kickers and tags, and predate this work.
+  that passed before and fail now. The remaining failures were the faint monospace
+  kickers and tags; `--faint` was later lifted in all three palettes to clear 4.5:1
+  against each palette's flat background (warm `#857966`, cool `#6d7a9b`, dawn `#8e7754`).
 - **Reveal on scroll**, **Path git-line scrub**, **photo carousel**, `data-parallax`,
   and **film grain** are unchanged from the previous design.
 - **Prefers-reduced-motion**: no animation and no video, but not a blank scene — the
