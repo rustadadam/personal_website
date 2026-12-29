@@ -137,9 +137,9 @@
     #research { padding:60px 20px !important; }
     .pub-date { flex:0 0 auto !important; min-width:0 !important; font-size:11px !important; }
     .pub-title { flex:1 1 0 !important; min-width:0 !important; font-size:16px !important; }
-    a[href*="scholar"] > .pub-date,
-    a[href*="scholar"] > .pub-title { display:block; width:100%; flex:none !important; }
-    a[href*="scholar"] { flex-wrap:wrap !important; gap:4px 0 !important; }
+    a.pub-row > .pub-date,
+    a.pub-row > .pub-title { display:block; width:100%; flex:none !important; }
+    a.pub-row { flex-wrap:wrap !important; gap:4px 0 !important; }
 
     /* Path */
     #path { padding:60px 20px !important; }
@@ -328,8 +328,8 @@
       </div>
       <div data-reveal data-reveal-delay="100">
         <sc-for list="{{ papersShown }}" as="paper">
-          <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" class="{{ paper.draftClass }}" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;{{ paper.rowStyle }}" style-hover="padding-left:14px">
-            <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">{{ paper.year }} · {{ paper.venue }}</div>
+          <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" class="pub-row {{ paper.draftClass }}" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;{{ paper.rowStyle }}" style-hover="padding-left:14px">
+            <div class="pub-date" style="flex:0 0 150px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">{{ paper.year }} · {{ paper.venue }}</div>
             <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">{{ paper.title }}</div>
           </a>
         </sc-for>
@@ -445,7 +445,7 @@ const SITE = {
       name: 'LumiTube', role: 'co-founder · product',
       image: 'assets/lumitube_logo.webp', alt: 'LumiTube',
       frameStyle: 'background:#ffe4be;', imgStyle: 'width:78%;max-width:340px;height:auto;',
-      blurb: ["An AI-powered video platform that gives families a safe place to watch. Available now on iOS and Android, with content filtering that customizes to family's values. You should check it out!"],
+      blurb: ["An AI-powered video platform that gives families a safe place to watch. Available now on iOS and Android, with content filtering that adapts to each family's values. You should check it out!"],
       tags: ['Flutter', 'AI filtering', 'Ranking', 'Analytics'],
       links: [{ label: 'Visit lumitube.org', url: 'https://www.lumitube.org' }],
     },
@@ -505,13 +505,19 @@ const SITE = {
   ],
 
   // Newest first. `peerReviewed: false` keeps a paper out of the count in the heading and stats.
+  // A paper without a url links to the Google Scholar profile.
   papers: [
-    { year: 2026, venue: 'ACDSA',  peerReviewed: true, title: 'The Generalized Proximity Forest' },
-    { year: 2025, venue: 'ICDM',   peerReviewed: true, title: 'Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders' },
-    { year: 2025, venue: 'ICMLA',  peerReviewed: true, title: 'Label-Guided Imputation via Forest-Based Proximities for Improved Time-Series Classification' },
-    { year: 2025, venue: 'SampTA', peerReviewed: true, title: 'Enabling Out-of-Sample Extension in Semi-Supervised Manifold Alignment' },
-    { year: 2024, venue: 'IEEE',   peerReviewed: true, title: 'Random Forest-Supervised Manifold Alignment' },
-    { year: 2024, venue: 'ICMLA',  peerReviewed: true, title: 'Graph Integration for Diffusion-Based Manifold Alignment' },
+    { year: 2026, venue: 'ACDSA',       peerReviewed: true, title: 'The Generalized Proximity Forest',
+      url: 'https://arxiv.org/abs/2511.19487' },
+    { year: 2025, venue: 'ICDM',        peerReviewed: true, title: 'Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders',
+      url: 'https://arxiv.org/abs/2509.22913v1' },
+    { year: 2025, venue: 'ICMLA',       peerReviewed: true, title: 'Label-Guided Imputation via Forest-Based Proximities for Improved Time-Series Classification',
+      url: 'https://arxiv.org/pdf/2509.22919' },
+    { year: 2025, venue: 'SampTA',      peerReviewed: true, title: 'Enabling Out-of-Sample Extension in Semi-Supervised Manifold Alignment' },
+    { year: 2024, venue: 'IEEE BigData', peerReviewed: true, title: 'Random Forest-Supervised Manifold Alignment',
+      url: 'https://arxiv.org/abs/2411.15179v1' },
+    { year: 2024, venue: 'ICMLA',       peerReviewed: true, title: 'Graph Integration for Diffusion-Based Manifold Alignment',
+      url: 'https://arxiv.org/abs/2410.22978v1' },
   ],
 
   // Newest first. The first PATH_VISIBLE entries show; the rest sit behind "See full story".
@@ -519,7 +525,7 @@ const SITE = {
     {
       type: 'job', scope: 'axo', when: 'may 2026 — sept 2026',
       title: 'Founding Software Engineer — Axo Ventures',
-      blurb: 'Joined as the first engineer, building the product from the ground up. With an ex-Google Engineer, we built a CRM for orthotics and prosthetics clinic including AI fax-intake pipeline to HIPAA-compliant patient reminders. The right software here genuinely changes patient outcomes.',
+      blurb: 'Joined as the first engineer, building the product from the ground up. Alongside an ex-Google engineer, we built a CRM for orthotics and prosthetics clinics, from an AI fax-intake pipeline to HIPAA-compliant patient reminders. The right software here genuinely changes patient outcomes.',
       link: { label: 'axoventures.co', url: 'https://www.axoventures.co/' },
     },
     { type: 'ship', scope: 'lumitube', when: '2025 — may 2026', title: 'Co-Founder & Technical Lead — LumiTube',
@@ -541,7 +547,7 @@ const SITE = {
   ],
 
   beyond: [
-    { title: 'Reading', body: ["If you're like me, you get lost in hobbits and Jedi. I love it enough to write ", { text: 'my own tale', url: 'https://www.amazon.com/stores/Adam-George-Rustad/author/B07PS8647G?ref=sr_ntt_srch_lnk_1&qid=1782612209&sr=8-1&shoppingPortalEnabled=true&ccs_id=2c8e0787-1c59-4573-a78e-2b0a2c914196' }, '.'] },
+    { title: 'Reading', body: ["If you're like me, you get lost in hobbits and Jedi. I love it enough to write ", { text: 'my own tale', url: 'https://www.amazon.com/stores/Adam-George-Rustad/author/B07PS8647G' }, '.'] },
     { title: 'The outdoors',    body: ['A trail deep in the mountains is a good reminder of how much beauty God put here.'] },
     { title: 'Family & faith',  body: ['The people I love, and a faith that keeps me grounded and grateful.'] },
     { title: 'Tinkering',       body: ["There's always one half-finished side project, deep in something brand new."] },
