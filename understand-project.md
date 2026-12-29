@@ -2,14 +2,15 @@
 
 ## Overview
 
-One repository, two systems: a **Vite + React + TypeScript** portfolio (`src/`) and **Career-Ops** (`career-ops/`, AI job-search tooling). They do not share a build or runtime unless you wire them explicitly.
+Adam Rustad's personal site. It is one hand-authored page, `index.html`, rendered in the browser by the vendored dc-runtime (`public/support.js`). Vite's only job is to copy `index.html` and `public/` into `dist/` for Netlify.
 
 ## Where to look
 
 | Path | Context |
 |------|---------|
-| `src/` | [`src/README.md`](src/README.md) |
-| `career-ops/` | `career-ops/README.md`, `career-ops/CLAUDE.md`, `career-ops/docs/ARCHITECTURE.md` |
-| Docs and review rules | [code-review.md](code-review.md) |
-
-Cross-cutting documentation rules (DRY, what belongs in which file) are in **code-review.md** under Document Upkeep. Prefer folder-level `README.md` files for area-specific detail so this file stays a short map.
+| `index.html` | The whole site. Every fact on the page (projects, papers, the path, links) lives in the `SITE` object at the top of its script, and the markup renders from it. Change content there, not in the markup. |
+| `public/` | `support.js` (dc-runtime, do not edit), `favicon.svg`, and `assets/` (images and video). |
+| `netlify/functions/github-stats.js` | Serverless function behind the "Total commits" stat. Needs a GitHub token in Netlify's environment. |
+| `tools/` | Scripts that rebuild the background images and the campfire video. |
+| [site-design.md](site-design.md) | Design rules, palette, motion, and the reasons behind them. Read before changing anything visual. |
+| [code-review.md](code-review.md) | Review checklist and documentation rules. |

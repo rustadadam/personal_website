@@ -291,14 +291,12 @@ Close on warmth + capability together. The final paragraph thanks the reader for
 | File | Purpose |
 |---|---|
 | `index.html` | The deployed site. Hand-authored; this is the only source. |
-| `support.js` | dc-runtime bundle — do not modify |
+| `public/support.js` | dc-runtime bundle — do not modify |
 | `tools/build-bg-assets.sh` | Regenerates the sky plate + silhouettes from their Unsplash sources |
 | `tools/build-fire-video.sh` | Encodes the campfire loop (watermark removal, shadow crush, crossfade loop) |
 | `public/assets/` | All images and video |
 
-> `src/` holds a Vite + React app that is **not** deployed — `index.html` has no
-> `#root` and no module entry, so nothing in `src/` is bundled. Don't edit it expecting
-> the site to change.
+> Vite only copies `index.html` and `public/` into `dist/`; there is no bundled app.
 
 ## Background asset credits
 

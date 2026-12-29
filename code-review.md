@@ -13,7 +13,7 @@ Checklist for code reviews: quality, security, maintainability. **New markdown:*
 - [ ] There is a multiline comment at the top of each file explaining the high-level purpose of the file. This should be enough to give the user the purpose of the file. Update this if the file changed.
 - [ ] Do a check to make sure we are being consistent with our coding (functions, repositories, etc). If you have an issue, ask the user how to reconcile it.
 - [ ] Remove unnecessary console logs. If found in a test, these may be better done as asserts.
-- [ ] All new code follows the @design_system.md
+- [ ] All new code follows site-design.md
 
 ### Tests
 - [ ] We created new unit tests to test the changes (if needed).
@@ -33,7 +33,7 @@ Checklist for code reviews: quality, security, maintainability. **New markdown:*
 
 Purpose: give agents (and humans) **local context without opening every file**. One short file at the **root of meaningful folders** — name it `README.md` unless the project already uses another convention for that folder.
 
-- [ ] **Exists where needed:** Any folder that is a major subsystem or repeated entry point (e.g. `src/`, `career-ops/`, a large `packages/*`) has a folder-root `README.md` (or equivalent) when that folder is non-obvious or frequently edited.
+- [ ] **Exists where needed:** Any folder that is a major subsystem or repeated entry point (for example `netlify/functions/` or `tools/`) has a folder-root `README.md` (or equivalent) when that folder is non-obvious or frequently edited.
 - [ ] **Optimized for AI first:** State what the folder is for, what belongs here, and pointers to the few key files or subfolders. Skip tutorial prose; use scannable bullets.
 - [ ] **Minimal:** A few short paragraphs or a tight bullet list — not a duplicate of `understand-project.md` or long architecture essays (those stay in dedicated docs or the root map file).
 - [ ] **DRY with parents:** `understand-project.md` stays a **repo-wide map** (what lives where, links). Folder READMEs hold **area-specific** context so global docs do not carry detail that only matters inside one tree.
