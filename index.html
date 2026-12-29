@@ -262,7 +262,7 @@
           <div data-reveal data-reveal-delay="340" id="about-stats" style="display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;">
             <div><div id="gh-commits" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">…</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Total commits</div></div>
             <div><div style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">{{ paperCount }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Peer-reviewed papers</div></div>
-            <div><div id="yrs-exp" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">3</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Years of experience</div></div>
+            <div><div id="yrs-exp" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">{{ yearsExperience }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Years of experience</div></div>
           </div>
         </div>
       </div>
@@ -548,6 +548,7 @@ const SITE = {
   ],
 };
 
+const CAREER_START = new Date(2023, 9, 1); // October 2023, the first role on the path
 const PAPERS_VISIBLE = 3;
 const PATH_VISIBLE = 4;
 const SHOW_DRAFTS = /[?&]drafts\b/.test(window.location.search);
@@ -589,6 +590,11 @@ const VIEW = (() => {
     location: SITE.location,
     links: LINKS,
     year: new Date().getFullYear(),
+    yearsExperience: (() => {
+      const now = new Date();
+      const months = (now.getFullYear() - CAREER_START.getFullYear()) * 12 + now.getMonth() - CAREER_START.getMonth();
+      return Math.max(1, Math.floor(months / 12));
+    })(),
   };
 })();
 
@@ -1332,22 +1338,21 @@ class Component extends DCLogic {
 
 // ── Live stats ──────────────────────────────────────────────────────────────
 (function(){
-  // Years of experience: started October 2023
-  const start  = new Date(2023, 9, 1); // Oct = month index 9
-  const now    = new Date();
-  const months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-  const yrsEl  = document.getElementById('yrs-exp');
-  if (yrsEl) yrsEl.textContent = Math.floor(months / 12) + 1;
-
-  // GitHub total commits (public + private) via Netlify function (token stays server-side)
+  // GitHub total commits (public + private) via Netlify function (token stays server-side).
+  // If the function or its token is missing, hide the stat rather than leave "…" on screen.
+  const hideCommits = () => {
+    const el = document.getElementById('gh-commits');
+    if (el && el.parentElement) el.parentElement.style.display = 'none';
+  };
   fetch('/.netlify/functions/github-stats')
     .then(r => r.ok ? r.json() : null)
     .then(data => {
       const el = document.getElementById('gh-commits');
-      if (!el || typeof data?.total !== 'number') return;
+      if (!el) return;
+      if (typeof data?.total !== 'number') return hideCommits();
       el.textContent = data.total.toLocaleString();
     })
-    .catch(err => console.error('gh-commits fetch failed:', err));
+    .catch(hideCommits);
 
   console.log('%cHey, thanks for popping the hood.', 'color:#e6b25c;font-family:monospace;font-size:14px;');
   console.log('%cIf you\'re reading this in devtools, we\'d probably get along. rustadadam@gmail.com', 'color:#a89683;font-family:monospace;font-size:12px;');
