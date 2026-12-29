@@ -338,6 +338,17 @@
         <sc-if value="{{ hasMorePapers }}"><button type="button" class="pill-toggle" onclick="{{ toggleResearch }}" aria-expanded="{{ researchExpanded }}">{{ researchBtnText }}</button></sc-if>
         <a href="{{ links.scholar }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--bg);background:var(--gold);padding:13px 26px;border-radius:100px;text-decoration:none;transition:transform .35s ease;" style-hover="transform:translateY(-2px)">See everything on Google Scholar →</a>
       </div>
+      <sc-if value="{{ hasInProgress }}">
+        <div data-reveal style="margin-top:64px;">
+          <div class="kicker" style="margin-bottom:20px;"><b>//</b> in progress</div>
+          <sc-for list="{{ inProgress }}" as="r">
+            <div class="{{ r.draftClass }}" style="border-top:1px solid var(--line);padding:22px 6px;">
+              <div style="font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);margin-bottom:8px;">{{ r.title }}</div>
+              <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:62ch;">{{ r.blurb }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
     </section>
 
     <!-- ===== THE PATH ===== -->
@@ -519,6 +530,8 @@ const SITE = {
   // Newest first. `peerReviewed: false` keeps a paper out of the count in the heading and stats.
   // A paper without a url links to the Google Scholar profile.
   papers: [
+    { year: 2026, venue: 'ICASSP (submitted)', peerReviewed: false, title: 'Title to confirm: where matched diffusion trajectories agree and diverge',
+      draft: 'Needs the title, co-authors and current status. Move it into the count once accepted.' },
     { year: 2026, venue: 'ACDSA',       peerReviewed: true, title: 'The Generalized Proximity Forest',
       url: 'https://arxiv.org/abs/2511.19487' },
     { year: 2025, venue: 'ICDM',        peerReviewed: true, title: 'Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders',
@@ -534,6 +547,12 @@ const SITE = {
 
   // Newest first. The first PATH_VISIBLE entries show; the rest sit behind "See full story".
   path: [
+    {
+      type: 'init', scope: 'phd', when: '2026 — now',
+      title: 'Ph.D. Computer Science — school to confirm',
+      blurb: "Studying when people should trust AI advice: how they decide whether to rely on an AI adviser whose goals they can't see, and what it takes to notice when it isn't on their side.",
+      draft: 'Needs the school, program, advisor or lab, and start date.',
+    },
     {
       type: 'job', scope: 'axo', when: 'may 2026 — sept 2026',
       title: 'Founding Software Engineer — Axo Ventures',
@@ -556,6 +575,20 @@ const SITE = {
       blurb: 'Volunteered as a missionary, helping lead and organize the efforts of eighty others. Seventy-hour weeks taught me more about people, patience, and gratitude than anything before or since.' },
     { type: 'init', scope: 'byu', when: '2021 — june 2026', title: 'B.S. Computer Science — Brigham Young University',
       blurb: "Graduated June 2026. 3.92 GPA, Dean's List, with minors in Mathematics and Entrepreneurship, the foundation under everything else here." },
+  ],
+
+  // Work under way, shown without results.
+  inProgress: [
+    {
+      title: 'Following a Hidden Saboteur (working title)',
+      blurb: "An experiment on whether people keep relying on an AI adviser that is quietly working against them, and how much their own outcomes can reveal. The study hasn't been run yet.",
+      draft: 'Confirm it is fine to show publicly, and the title to use.',
+    },
+    {
+      title: 'Lost in Translation (working title)',
+      blurb: 'Testing whether an agent fitted to how people play one social game keeps its social habits, like reciprocity and loyalty, when it plays a different game unchanged.',
+      draft: 'Confirm it is fine to show publicly, and the title to use.',
+    },
   ],
 
   beyond: [
@@ -603,6 +636,8 @@ const VIEW = (() => {
     paperCountWord: NUMBER_WORDS[paperCount] || String(paperCount),
     pathTop: path.slice(0, PATH_VISIBLE),
     pathMore: path.slice(PATH_VISIBLE).map((e, i, all) => ({ ...e, marginBottom: i === all.length - 1 ? '0' : '40px' })),
+    inProgress: live(SITE.inProgress),
+    hasInProgress: live(SITE.inProgress).length > 0,
     beyond: SITE.beyond.map(b => ({ ...b, body: rich(b.body) })),
     socials: SITE.socials,
     location: SITE.location,
