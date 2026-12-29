@@ -453,14 +453,6 @@ const SITE = {
 
   featured: [
     {
-      name: 'LumiTube', role: 'co-founder · product',
-      image: 'assets/lumitube_logo.webp', alt: 'LumiTube',
-      frameStyle: 'background:#ffe4be;', imgStyle: 'width:78%;max-width:340px;height:auto;',
-      blurb: ["An AI-powered video platform that gives families a safe place to watch. Available now on iOS and Android, with content filtering that adapts to each family's values. You should check it out!"],
-      tags: ['Flutter', 'AI filtering', 'Ranking', 'Analytics'],
-      links: [{ label: 'Visit lumitube.org', url: 'https://www.lumitube.org' }],
-    },
-    {
       name: 'SoundScribe Pro', role: 'founder · product',
       image: 'assets/SoundScribePro.webp', alt: 'SoundScribe Pro',
       frameStyle: 'background:#f0ebe0;padding:24px;', imgStyle: 'width:100%;height:100%;object-fit:contain;',
@@ -501,6 +493,7 @@ const SITE = {
     {
       file: '~/side-projects/free-party-games', name: 'Free Party Games',
       blurb: ['Party games for a room full of friends. One screen becomes the TV, everyone plays on their phones, and nobody installs or pays for anything. A room holds up to ', { hl: '30 players' }, ', and it runs on Cloudflare Workers.'],
+      link: { label: 'Play it', url: 'https://free-party-games.mustard-games.workers.dev/' },
     },
     {
       file: '~/side-projects/folio', name: 'Folio',
@@ -530,8 +523,6 @@ const SITE = {
   // Newest first. `peerReviewed: false` keeps a paper out of the count in the heading and stats.
   // A paper without a url links to the Google Scholar profile.
   papers: [
-    { year: 2026, venue: 'ICASSP (submitted)', peerReviewed: false, title: 'Title to confirm: where matched diffusion trajectories agree and diverge',
-      draft: 'Needs the title, co-authors and current status. Move it into the count once accepted.' },
     { year: 2026, venue: 'ACDSA',       peerReviewed: true, title: 'The Generalized Proximity Forest',
       url: 'https://arxiv.org/abs/2511.19487' },
     { year: 2025, venue: 'ICDM',        peerReviewed: true, title: 'Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders',
@@ -548,10 +539,9 @@ const SITE = {
   // Newest first. The first PATH_VISIBLE entries show; the rest sit behind "See full story".
   path: [
     {
-      type: 'init', scope: 'phd', when: '2026 — now',
-      title: 'Ph.D. Computer Science — school to confirm',
-      blurb: "Studying when people should trust AI advice: how they decide whether to rely on an AI adviser whose goals they can't see, and what it takes to notice when it isn't on their side.",
-      draft: 'Needs the school, program, advisor or lab, and start date.',
+      type: 'init', scope: 'phd', when: 'fall 2026 — now',
+      title: 'Ph.D. Student — Brigham Young University',
+      blurb: 'Started in fall 2026, working with Dr. Crandall on when people should trust AI advice, and how they decide whether to rely on it.',
     },
     {
       type: 'job', scope: 'axo', when: 'may 2026 — sept 2026',
@@ -577,19 +567,9 @@ const SITE = {
       blurb: "Graduated June 2026. 3.92 GPA, Dean's List, with minors in Mathematics and Entrepreneurship, the foundation under everything else here." },
   ],
 
-  // Work under way, shown without results.
-  inProgress: [
-    {
-      title: 'Following a Hidden Saboteur (working title)',
-      blurb: "An experiment on whether people keep relying on an AI adviser that is quietly working against them, and how much their own outcomes can reveal. The study hasn't been run yet.",
-      draft: 'Confirm it is fine to show publicly, and the title to use.',
-    },
-    {
-      title: 'Lost in Translation (working title)',
-      blurb: 'Testing whether an agent fitted to how people play one social game keeps its social habits, like reciprocity and loyalty, when it plays a different game unchanged.',
-      draft: 'Confirm it is fine to show publicly, and the title to use.',
-    },
-  ],
+  // Work under way, shown without results. Empty for now; the "in progress"
+  // block under the papers appears as soon as this has an entry.
+  inProgress: [],
 
   beyond: [
     { title: 'Reading', body: ["If you're like me, you get lost in hobbits and Jedi. I love it enough to write ", { text: 'my own tale', url: 'https://www.amazon.com/stores/Adam-George-Rustad/author/B07PS8647G' }, '.'] },
