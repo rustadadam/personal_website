@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Rustad · Researcher and builder</title>
+<meta name="description" content="Adam Rustad builds products and publishes machine-learning research. Projects, papers, and the path so far.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adam Rustad · Researcher and builder">
+<meta property="og:description" content="Adam Rustad builds products and publishes machine-learning research. Projects, papers, and the path so far.">
+<meta name="twitter:card" content="summary">
+<!-- Once the live address is settled, add <link rel="canonical">, og:url and an absolute og:image here. -->
 <script src="./support.js"></script>
 <link rel="preload" as="image" href="assets/profile.webp">
 <link rel="preload" as="image" href="assets/sky-plate.webp" media="(min-width:701px)">
@@ -17,7 +26,7 @@
 <style>
   :root{
     --bg:#0d0b09; --bg2:#16120e; --line:rgba(230,178,92,0.14);
-    --text:#f3ece1; --muted:#a89683; --faint:#6f6555;
+    --text:#f3ece1; --muted:#a89683; --faint:#857966;
     --gold:#e6b25c; --rose:#e0876b; --glow:230,178,92; --glow2:224,135,107;
   }
   *{box-sizing:border-box;}
@@ -39,6 +48,27 @@
   .commit-scope{color:var(--faint);}
   .caret{display:inline-block;width:9px;height:1.05em;background:var(--gold);margin-left:2px;vertical-align:-2px;animation:ar-caret 1.1s step-end infinite;}
   @media (prefers-reduced-motion:reduce){.caret{animation:none;opacity:1;}}
+
+  /* ── Shared link and button styles, used by the content lists rendered from SITE ── */
+  .link-primary,.link-secondary{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s, color .3s;}
+  .link-primary{color:var(--gold);}
+  .link-primary:hover{border-color:var(--gold);}
+  .link-secondary{color:var(--muted);}
+  .link-secondary:hover{border-color:var(--muted);color:var(--text);}
+  .link-small{font-size:13.5px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;}
+  .link-small:hover{border-color:var(--gold);}
+  .link-mono{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);text-decoration:none;transition:color .3s;}
+  .link-mono:hover{color:var(--gold);}
+  .inline-link{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;}
+  .inline-link:hover{border-color:var(--gold);}
+  .pill-toggle{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:10px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .3s,color .3s;}
+  .pill-toggle:hover{border-color:var(--gold);color:var(--gold);}
+  /* ── Keyboard access: a skip link that appears on focus, and a visible focus ring ── */
+  .skip-link{position:fixed;left:16px;top:-64px;z-index:50;background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:100px;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:top .2s;}
+  .skip-link:focus{top:16px;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
+  /* Draft entries only render with ?drafts in the address; outline them so they read as unfinished. */
+  .is-draft{outline:1px dashed var(--rose);outline-offset:6px;}
 
   /* ── Nav: legible background on all screens ── */
   nav { background:rgba(13,11,9,0.82); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-bottom:1px solid rgba(230,178,92,0.07); }
@@ -107,9 +137,9 @@
     #research { padding:60px 20px !important; }
     .pub-date { flex:0 0 auto !important; min-width:0 !important; font-size:11px !important; }
     .pub-title { flex:1 1 0 !important; min-width:0 !important; font-size:16px !important; }
-    a[href*="scholar"] > .pub-date,
-    a[href*="scholar"] > .pub-title { display:block; width:100%; flex:none !important; }
-    a[href*="scholar"] { flex-wrap:wrap !important; gap:4px 0 !important; }
+    a.pub-row > .pub-date,
+    a.pub-row > .pub-title { display:block; width:100%; flex:none !important; }
+    a.pub-row { flex-wrap:wrap !important; gap:4px 0 !important; }
 
     /* Path */
     #path { padding:60px 20px !important; }
@@ -142,6 +172,7 @@
 </style>
 </helmet>
 <div ref="{{ rootRef }}" style="position:relative;background:var(--bg);color:var(--text);font-family:'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased;">
+  <a href="#about" class="skip-link">Skip to content</a>
 
   <!-- ══ THE DESCENT: sky plate + ridge + treeline, three parallax speeds ══ -->
   <div id="bg-wrap">
@@ -230,8 +261,8 @@
           </p>
           <div data-reveal data-reveal-delay="340" id="about-stats" style="display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;">
             <div><div id="gh-commits" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">…</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Total commits</div></div>
-            <div><div style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">6</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Peer-reviewed papers</div></div>
-            <div><div id="yrs-exp" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">3</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Years of experience</div></div>
+            <div><div style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">{{ paperCount }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Peer-reviewed papers</div></div>
+            <div><div id="yrs-exp" style="font-family:'Spectral',serif;font-size:30px;color:var(--gold);line-height:1;">{{ yearsExperience }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px;">Years of experience</div></div>
           </div>
         </div>
       </div>
@@ -245,122 +276,46 @@
           <h2 data-reveal data-reveal-words data-reveal-delay="80" style="font-family:'Spectral',serif;font-weight:300;font-size:clamp(30px,4.6vw,58px);line-height:1.08;letter-spacing:-0.01em;margin:0 0 22px;color:var(--text);">Things I've made, and why they mattered.</h2>
           <p data-reveal data-reveal-delay="160" style="font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:56ch;">A researcher and a builder, in roughly equal measure. Each of these taught me something, about the craft and about the people I made it for.</p>
         </div>
-        <div data-reveal data-reveal-delay="240" class="kicker work-annot" style="font-size:12px;text-align:right;white-space:nowrap;padding-bottom:6px;"><b>$</b> ls work/ · 7 entries</div>
+        <div data-reveal data-reveal-delay="240" class="kicker work-annot" style="font-size:12px;text-align:right;white-space:nowrap;padding-bottom:6px;"><b>$</b> ls work/ · {{ workCount }} entries</div>
       </div>
 
-      <!-- FEATURED 1 — LumiTube -->
-      <div class="work-row" style="display:flex;gap:clamp(34px,5vw,72px);align-items:center;flex-wrap:wrap;margin-bottom:clamp(70px,9vh,120px);">
-        <div data-reveal style="flex:1 1 360px;min-width:300px;">
-          <div data-parallax data-speed="0.04" style="position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#ffe4be;display:flex;align-items:center;justify-content:center;">
-            <img src="assets/lumitube_logo.webp" alt="LumiTube" loading="lazy" decoding="async" style="width:78%;max-width:340px;height:auto;" draggable="false">
+      <!-- Featured projects: one row each, image side alternating. Content lives in SITE.featured. -->
+      <sc-for list="{{ featured }}" as="p">
+        <div class="work-row {{ p.draftClass }}" style="display:flex;gap:clamp(34px,5vw,72px);align-items:center;flex-wrap:wrap;flex-direction:{{ p.direction }};margin-bottom:{{ p.marginBottom }};">
+          <div data-reveal style="flex:1 1 360px;min-width:300px;">
+            <div data-parallax data-speed="0.04" style="position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;{{ p.frameStyle }}">
+              <img sc-camel-src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy" decoding="async" style="{{ p.imgStyle }}" draggable="false">
+              <sc-if value="{{ p.caption }}">
+                <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(243,236,225,0.16) 1px, transparent 1.4px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 78%);-webkit-mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 78%);"></div>
+                <div style="position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);">{{ p.caption }}</div>
+              </sc-if>
+            </div>
+          </div>
+          <div data-reveal data-reveal-delay="120" style="flex:1 1 360px;min-width:300px;">
+            <div class="kicker" style="margin-bottom:16px;"><b>&gt;</b> {{ p.role }}</div>
+            <h3 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0 0 16px;color:var(--text);">{{ p.name }}</h3>
+            <p style="font-size:16px;line-height:1.72;color:var(--muted);font-weight:300;margin:0 0 22px;max-width:50ch;"><sc-for list="{{ p.blurb }}" as="seg"><sc-if value="{{ seg.plain }}">{{ seg.text }}</sc-if><sc-if value="{{ seg.hl }}"><span style="color:var(--text);">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.url }}"><a href="{{ seg.url }}" target="_blank" rel="noopener noreferrer" class="inline-link">{{ seg.text }}</a></sc-if></sc-for></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+              <sc-for list="{{ p.tags }}" as="tag"><span class="tag-chip">{{ tag }}</span></sc-for>
+            </div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;">
+              <sc-for list="{{ p.links }}" as="l"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="{{ l.cls }}">{{ l.label }} →</a></sc-for>
+            </div>
           </div>
         </div>
-        <div data-reveal data-reveal-delay="120" style="flex:1 1 360px;min-width:300px;">
-          <div class="kicker" style="margin-bottom:16px;"><b>&gt;</b> co-founder · product</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0 0 16px;color:var(--text);">LumiTube</h3>
-          <p style="font-size:16px;line-height:1.72;color:var(--muted);font-weight:300;margin:0 0 22px;max-width:50ch;">An AI-powered video platform that gives families a safe place to watch. Available now on iOS and Android, with content filtering that customizes to family's values. You should check it out!</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
-            <span class="tag-chip">Flutter</span>
-            <span class="tag-chip">AI filtering</span>
-            <span class="tag-chip">Ranking</span>
-            <span class="tag-chip">Analytics</span>
-          </div>
-          <a href="https://www.lumitube.org" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">Visit lumitube.org →</a>
-        </div>
-      </div>
+      </sc-for>
 
-      <!-- FEATURED 2 — SoundScribe Pro -->
-      <div class="work-row" style="display:flex;gap:clamp(34px,5vw,72px);align-items:center;flex-wrap:wrap;flex-direction:row-reverse;margin-bottom:clamp(70px,9vh,120px);">
-        <div data-reveal style="flex:1 1 360px;min-width:300px;">
-          <div data-parallax data-speed="0.04" style="position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f0ebe0;display:flex;align-items:center;justify-content:center;padding:24px;">
-            <img src="assets/SoundScribePro.webp" alt="SoundScribe Pro" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;" draggable="false">
-          </div>
-        </div>
-        <div data-reveal data-reveal-delay="120" style="flex:1 1 360px;min-width:300px;">
-          <div class="kicker" style="margin-bottom:16px;"><b>&gt;</b> founder · product</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0 0 16px;color:var(--text);">SoundScribe Pro</h3>
-          <p style="font-size:16px;line-height:1.72;color:var(--muted);font-weight:300;margin:0 0 22px;max-width:50ch;">An audiobook studio that gives a story its voice. It automates narration, mastering, and distribution-ready output, turning weeks of work into hours and saving authors about <span style="color:var(--text);">$7,050 a book</span>. I used it on my own book, which felt like the ultimate dogfooding.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
-            <span class="tag-chip">AWS</span>
-            <span class="tag-chip">Google Cloud</span>
-            <span class="tag-chip">Python · NLP</span>
-            <span class="tag-chip">Stripe</span>
-          </div>
-          <div style="display:flex;gap:24px;flex-wrap:wrap;">
-            <a href="https://www.soundscribepro.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">soundscribepro.com →</a>
-            <a href="https://youtu.be/d8dV8O6ch9c" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s, color .3s;" style-hover="border-color:var(--muted);color:var(--text)">Watch demo →</a>
-            <a href="https://github.com/rustadadam/SoundScribe" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s, color .3s;" style-hover="border-color:var(--muted);color:var(--text)">Original pipeline →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- FEATURED 3 — SafeSocial -->
-      <div class="work-row" style="display:flex;gap:clamp(34px,5vw,72px);align-items:center;flex-wrap:wrap;margin-bottom:clamp(70px,9vh,120px);">
-        <div data-reveal style="flex:1 1 360px;min-width:300px;">
-          <div data-parallax data-speed="0.04" style="position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eeeae4;display:flex;align-items:center;justify-content:center;padding:28px;">
-            <img src="assets/banner.webp" alt="SafeSocial" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;" draggable="false">
-          </div>
-        </div>
-        <div data-reveal data-reveal-delay="120" style="flex:1 1 360px;min-width:300px;">
-          <div class="kicker" style="margin-bottom:16px;"><b>&gt;</b> lead · computer vision</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0 0 16px;color:var(--text);">SafeSocial</h3>
-          <p style="font-size:16px;line-height:1.72;color:var(--muted);font-weight:300;margin:0 0 22px;max-width:50ch;">A Chrome extension that filters explicit content out of social feeds in real time, all in the browser, so nothing personal ever leaves your machine. High accuracy, almost no overhead, and a UX you forget is even there. I led the team that built it.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
-            <span class="tag-chip">TensorFlow.js</span>
-            <span class="tag-chip">On-device CV</span>
-            <span class="tag-chip">Privacy-first</span>
-          </div>
-          <div style="display:flex;gap:24px;flex-wrap:wrap;">
-            <a href="https://chromewebstore.google.com/detail/safe-social/jdacdndepggbdjbknoncakkgbbhfoccm" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">Chrome Web Store →</a>
-            <a href="https://youtu.be/slG7xXj4rG4" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s, color .3s;" style-hover="border-color:var(--muted);color:var(--text)">Watch demo →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- FEATURED 4 — Manifold Alignment Research -->
-      <div class="work-row" style="display:flex;gap:clamp(34px,5vw,72px);align-items:center;flex-wrap:wrap;flex-direction:row-reverse;margin-bottom:10px;">
-        <div data-reveal style="flex:1 1 360px;min-width:300px;">
-          <div data-parallax data-speed="0.04" style="position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0a0807;">
-            <img src="assets/roasted-potatoes-with-herbs.webp" alt="MASH &amp; SPUD — manifold alignment" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;" draggable="false">
-            <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(243,236,225,0.16) 1px, transparent 1.4px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 78%);-webkit-mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 78%);"></div>
-            <div style="position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);">cross-domain structure discovery</div>
-          </div>
-        </div>
-        <div data-reveal data-reveal-delay="120" style="flex:1 1 360px;min-width:300px;">
-          <div class="kicker" style="margin-bottom:16px;"><b>&gt;</b> research · author</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0 0 16px;color:var(--text);">Manifold Alignment — MASH &amp; SPUD</h3>
-          <p style="font-size:16px;line-height:1.72;color:var(--muted);font-weight:300;margin:0 0 22px;max-width:50ch;">Algorithms I built and benchmarked for finding shared structure across very different datasets, the kind of problem that shows up everywhere from neuroscience to finance. Published, peer-reviewed, and released with Professor Rhodes as open-source code so others can build on it. Yes, they're named after potato dishes. No, I will not be taking questions about that.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
-            <span class="tag-chip">Python</span>
-            <span class="tag-chip">Manifold learning</span>
-            <span class="tag-chip">Open source</span>
-          </div>
-          <div style="display:flex;gap:24px;flex-wrap:wrap;">
-            <a href="https://github.com/rustadadam/mashspud" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">View on GitHub →</a>
-            <a href="https://youtu.be/NrNHT1rozHk" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s, color .3s;" style-hover="border-color:var(--muted);color:var(--text)">Talk →</a>
-          </div>
-        </div>
-      </div>
-
+      <!-- Smaller projects. Content lives in SITE.cards. -->
       <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line);margin-top:clamp(60px,8vh,90px);">
-        <div style="padding:26px 22px;border-bottom:1px solid var(--line);transition:background .3s;" style-hover="background:rgba(255,255,255,0.02)">
-          <div class="kicker" style="font-size:12px;margin-bottom:14px;">~/research/leland.ipynb</div>
-          <h4 style="font-family:'Spectral',serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 12px;color:var(--text);">Leland Coaching Models</h4>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 18px;">Talent-matching models blending profile embeddings, ensembles, and an LLM-assisted network — reaching <span style="color:var(--text);">89% F1</span> and <span style="color:var(--text);">99% recall</span>.</p>
-          <a href="https://www.joinleland.com/" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">joinleland.com →</a>
-        </div>
-        <div style="padding:26px 22px;border-bottom:1px solid var(--line);transition:background .3s;" style-hover="background:rgba(255,255,255,0.02)">
-          <div class="kicker" style="font-size:12px;margin-bottom:14px;">~/research/twin-ae.py</div>
-          <h4 style="font-family:'Spectral',serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 12px;color:var(--text);">Twin Autoencoders</h4>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 18px;">A published method for extending aligned embeddings, applied to graph alignment and data fusion, including work with neuroscientists on Alzheimer's.</p>
-          <a href="https://github.com/JakeSRhodesLab/TwinAE-MA" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">View on GitHub →</a>
-        </div>
-        <div style="padding:26px 22px;border-bottom:1px solid var(--line);transition:background .3s;" style-hover="background:rgba(255,255,255,0.02)">
-          <div class="kicker" style="font-size:12px;margin-bottom:14px;">~/side-projects/chess.ws</div>
-          <h4 style="font-family:'Spectral',serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 12px;color:var(--text);">Client-to-Client Chess</h4>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 18px;">Real-time multiplayer chess over WebSocket with move validation and SQL persistence, so a game survives a dropped connection and picks up right where it left off.</p>
-          <a href="https://github.com/rustadadam/chess" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;font-weight:500;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">View on GitHub →</a>
-        </div>
+        <sc-for list="{{ cards }}" as="c">
+          <div class="{{ c.draftClass }}" style="padding:26px 22px;border-bottom:1px solid var(--line);transition:background .3s;" style-hover="background:rgba(255,255,255,0.02)">
+            <div class="kicker" style="font-size:12px;margin-bottom:14px;">{{ c.file }}</div>
+            <h4 style="font-family:'Spectral',serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 12px;color:var(--text);">{{ c.name }}</h4>
+            <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 18px;"><sc-for list="{{ c.blurb }}" as="seg"><sc-if value="{{ seg.plain }}">{{ seg.text }}</sc-if><sc-if value="{{ seg.hl }}"><span style="color:var(--text);">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.url }}"><a href="{{ seg.url }}" target="_blank" rel="noopener noreferrer" class="inline-link">{{ seg.text }}</a></sc-if></sc-for></p>
+            <sc-if value="{{ c.link }}"><a href="{{ c.link.url }}" target="_blank" rel="noopener noreferrer" class="link-small">{{ c.link.label }} →</a></sc-if>
+            <sc-if value="{{ c.note }}"><span class="kicker" style="font-size:12px;">{{ c.note }}</span></sc-if>
+          </div>
+        </sc-for>
       </div>
     </section>
 
@@ -368,41 +323,32 @@
     <section id="research" style="position:relative;padding:clamp(80px,11vh,140px) clamp(20px,6vw,80px);max-width:1020px;margin:0 auto;">
       <div style="margin-bottom:56px;">
         <div data-reveal class="kicker" style="margin-bottom:20px;"><b>//</b> research</div>
-        <h2 data-reveal data-reveal-words data-reveal-delay="80" style="font-family:'Spectral',serif;font-weight:300;font-size:clamp(30px,4.4vw,54px);line-height:1.08;letter-spacing:-0.01em;margin:0 0 20px;color:var(--text);max-width:18ch;">Six peer-reviewed papers.</h2>
+        <h2 data-reveal data-reveal-delay="80" style="font-family:'Spectral',serif;font-weight:300;font-size:clamp(30px,4.4vw,54px);line-height:1.08;letter-spacing:-0.01em;margin:0 0 20px;color:var(--text);max-width:18ch;">{{ paperCountWord }} peer-reviewed papers.</h2>
         <p data-reveal data-reveal-delay="160" style="font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:56ch;">Each paper started with a problem worth solving. The goal was always the same: make something that holds up and helps people.</p>
       </div>
       <div data-reveal data-reveal-delay="100">
-        <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease, background .4s;" style-hover="padding-left:14px">
-          <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2026 · ACDSA</div>
-          <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">The Generalized Proximity Forest</div>
-        </a>
-        <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;" style-hover="padding-left:14px">
-          <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2025 · ICDM</div>
-          <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders</div>
-        </a>
-        <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;" style-hover="padding-left:14px">
-          <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2025 · ICMLA</div>
-          <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">Label-Guided Imputation via Forest-Based Proximities for Improved Time-Series Classification</div>
-        </a>
-        <sc-if value="{{ showAllResearch }}">
-          <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;" style-hover="padding-left:14px">
-            <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2025 · SampTA</div>
-            <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">Enabling Out-of-Sample Extension in Semi-Supervised Manifold Alignment</div>
+        <sc-for list="{{ papersShown }}" as="paper">
+          <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" class="pub-row {{ paper.draftClass }}" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;{{ paper.rowStyle }}" style-hover="padding-left:14px">
+            <div class="pub-date" style="flex:0 0 150px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">{{ paper.year }} · {{ paper.venue }}</div>
+            <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">{{ paper.title }}</div>
           </a>
-          <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;" style-hover="padding-left:14px">
-            <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2024 · IEEE</div>
-            <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">Random Forest-Supervised Manifold Alignment</div>
-          </a>
-          <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:flex;text-decoration:none;color:inherit;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 6px;gap:26px;align-items:baseline;flex-wrap:wrap;transition:padding-left .4s ease;" style-hover="padding-left:14px">
-            <div class="pub-date" style="flex:0 0 130px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.04em;">2024 · ICMLA</div>
-            <div class="pub-title" style="flex:1 1 300px;font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);">Graph Integration for Diffusion-Based Manifold Alignment</div>
-          </a>
-        </sc-if>
+        </sc-for>
       </div>
       <div data-reveal style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-        <div onclick="{{ toggleResearch }}" style="display:inline-block;border:1px solid var(--line);border-radius:100px;padding:10px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .3s,color .3s;" style-hover="border-color:var(--gold);color:var(--gold)">{{ researchBtnText }}</div>
-        <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--bg);background:var(--gold);padding:13px 26px;border-radius:100px;text-decoration:none;transition:transform .35s ease;" style-hover="transform:translateY(-2px)">See everything on Google Scholar →</a>
+        <sc-if value="{{ hasMorePapers }}"><button type="button" class="pill-toggle" onclick="{{ toggleResearch }}" aria-expanded="{{ researchExpanded }}">{{ researchBtnText }}</button></sc-if>
+        <a href="{{ links.scholar }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--bg);background:var(--gold);padding:13px 26px;border-radius:100px;text-decoration:none;transition:transform .35s ease;" style-hover="transform:translateY(-2px)">See everything on Google Scholar →</a>
       </div>
+      <sc-if value="{{ hasInProgress }}">
+        <div data-reveal style="margin-top:64px;">
+          <div class="kicker" style="margin-bottom:20px;"><b>//</b> in progress</div>
+          <sc-for list="{{ inProgress }}" as="r">
+            <div class="{{ r.draftClass }}" style="border-top:1px solid var(--line);padding:22px 6px;">
+              <div style="font-family:'Spectral',serif;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:var(--text);margin-bottom:8px;">{{ r.title }}</div>
+              <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:62ch;">{{ r.blurb }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
     </section>
 
     <!-- ===== THE PATH ===== -->
@@ -415,65 +361,28 @@
       </div>
       <div id="path-log" style="position:relative;padding-left:34px;">
         <div id="path-line" style="position:absolute;left:7px;top:6px;bottom:6px;width:1px;transform-origin:top;transform:scaleY(0);background:linear-gradient(180deg, rgba(var(--glow),0.5), var(--line) 80%, transparent);"></div>
-        <div data-reveal style="position:relative;margin-bottom:40px;">
-          <div class="log-node"></div>
-          <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">job</span><span class="commit-scope">(axo):</span> may 2026 — sept 2026</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Founding Software Engineer — Axo Ventures</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 12px;max-width:58ch;">Joined as the first engineer, building the product from the ground up. With an ex-Google Engineer, we built a CRM for orthotics and prosthetics clinic including AI fax-intake pipeline to HIPAA-compliant patient reminders. The right software here genuinely changes patient outcomes.</p>
-          <a href="https://www.axoventures.co/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);text-decoration:none;transition:color .3s;" style-hover="color:var(--gold)">axoventures.co →</a>
-        </div>
-        <div data-reveal style="position:relative;margin-bottom:40px;">
-          <div class="log-node"></div>
-          <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">ship</span><span class="commit-scope">(lumitube):</span> 2025 — may 2026</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Co-Founder &amp; Technical Lead — LumiTube</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Took an idea to shipping apps on iOS and Android, building the AI filtering, ranking, and parental controls, and learning what it really takes to put something into families' hands.</p>
-        </div>
-        <div data-reveal style="position:relative;margin-bottom:40px;">
-          <div class="log-node"></div>
-          <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">job</span><span class="commit-scope">(nof1):</span> summer 2025</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">AI Engineer Intern — N of 1 AI</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Built agentic workflows from the ground up, end-to-end pipelines that automated complex tasks and integrated tools for reliable autonomy.</p>
-        </div>
-        <div data-reveal style="position:relative;margin-bottom:40px;">
-          <div class="log-node"></div>
-          <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">ship</span><span class="commit-scope">(soundscribe):</span> july 2025</div>
-          <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Launched SoundScribe Pro</h3>
-          <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">A full service that takes a manuscript and turns it into a complete audiobook. A dream for hobbyist authors like me!</p>
-        </div>
+        <sc-for list="{{ pathTop }}" as="e">
+          <div data-reveal class="{{ e.draftClass }}" style="position:relative;margin-bottom:40px;">
+            <div class="log-node"></div>
+            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">{{ e.type }}</span><span class="commit-scope">({{ e.scope }}):</span> {{ e.when }}</div>
+            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">{{ e.title }}</h3>
+            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">{{ e.blurb }}</p>
+            <sc-if value="{{ e.link }}"><a href="{{ e.link.url }}" target="_blank" rel="noopener noreferrer" class="link-mono">{{ e.link.label }} →</a></sc-if>
+          </div>
+        </sc-for>
         <div style="margin-top:8px;margin-bottom:40px;">
-          <div onclick="{{ togglePath }}" style="display:inline-block;border:1px solid var(--line);border-radius:100px;padding:10px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .3s,color .3s;" style-hover="border-color:var(--gold);color:var(--gold)">{{ pathBtnText }}</div>
+          <button type="button" class="pill-toggle" onclick="{{ togglePath }}" aria-expanded="{{ pathExpanded }}">{{ pathBtnText }}</button>
         </div>
         <sc-if value="{{ showAllPath }}">
-          <div data-reveal style="position:relative;margin-bottom:40px;">
-            <div class="log-node"></div>
-            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">join</span><span class="commit-scope">(sandbox):</span> sept 2024 — 2026</div>
-            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Sandbox Innovator — BYU</h3>
-            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Accepted into BYU's premier entrepreneurship program. Mentors pushed me to turn ideas into real ventures, and I got to build alongside people who genuinely cared about the work.</p>
-          </div>
-          <div data-reveal style="position:relative;margin-bottom:40px;">
-            <div class="log-node"></div>
-            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">job</span><span class="commit-scope">(research):</span> jan 2024 — 2026</div>
-            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">ML Research Assistant — BYU</h3>
-            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Joined a machine-learning research group focused on manifold alignment. Designed experiments, ran analysis, and started publishing.</p>
-          </div>
-          <div data-reveal style="position:relative;margin-bottom:40px;">
-            <div class="log-node"></div>
-            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">job</span><span class="commit-scope">(allset):</span> nov 2023 — feb 2024</div>
-            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Research Intern — Allset</h3>
-            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Developed AI-driven product concepts and worked directly with local businesses to understand problems worth solving.</p>
-          </div>
-          <div data-reveal style="position:relative;margin-bottom:40px;">
-            <div class="log-node"></div>
-            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">serve</span><span class="commit-scope">(mission):</span> 2021 — 2023</div>
-            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">Two Years of Service</h3>
-            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Volunteered as a missionary, helping lead and organize the efforts of eighty others. Seventy-hour weeks taught me more about people, patience, and gratitude than anything before or since.</p>
-          </div>
-          <div data-reveal style="position:relative;">
-            <div class="log-node"></div>
-            <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">init</span><span class="commit-scope">(byu):</span> 2021 — june 2026</div>
-            <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">B.S. Computer Science — Brigham Young University</h3>
-            <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">Graduated June 2026. 3.92 GPA, Dean's List, with minors in Mathematics and Entrepreneurship, the foundation under everything else here.</p>
-          </div>
+          <sc-for list="{{ pathMore }}" as="e">
+            <div data-reveal class="{{ e.draftClass }}" style="position:relative;margin-bottom:{{ e.marginBottom }};">
+              <div class="log-node"></div>
+              <div class="kicker" style="font-size:12.5px;margin-bottom:8px;"><span class="commit-type">{{ e.type }}</span><span class="commit-scope">({{ e.scope }}):</span> {{ e.when }}</div>
+              <h3 style="font-family:'Spectral',serif;font-weight:500;font-size:21px;margin:0 0 8px;color:var(--text);">{{ e.title }}</h3>
+              <p style="font-size:15px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;max-width:58ch;">{{ e.blurb }}</p>
+              <sc-if value="{{ e.link }}"><a href="{{ e.link.url }}" target="_blank" rel="noopener noreferrer" class="link-mono">{{ e.link.label }} →</a></sc-if>
+            </div>
+          </sc-for>
         </sc-if>
       </div>
     </section>
@@ -485,22 +394,12 @@
         <h2 style="font-family:'Spectral',serif;font-weight:300;font-size:clamp(26px,3.6vw,44px);line-height:1.12;margin:0;color:var(--text);">The rest of who I am.</h2>
       </div>
       <div id="beyond-grid" data-reveal data-reveal-delay="100" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;">
-        <div style="background:var(--bg);padding:32px 28px;">
-          <div style="font-family:'Spectral',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:12px;">Reading</div>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;">If you're like me, you get lost in hobbits and Jedi. I love it enough to write <a href="https://www.amazon.com/stores/Adam-George-Rustad/author/B07PS8647G?ref=sr_ntt_srch_lnk_1&qid=1782612209&sr=8-1&shoppingPortalEnabled=true&ccs_id=2c8e0787-1c59-4573-a78e-2b0a2c914196" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s;" style-hover="border-color:var(--gold)">my own tale</a>.</p>
-        </div>
-        <div style="background:var(--bg);padding:32px 28px;">
-          <div style="font-family:'Spectral',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:12px;">The outdoors</div>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;">A trail deep in the mountains is a good reminder of how much beauty God put here.</p>
-        </div>
-        <div style="background:var(--bg);padding:32px 28px;">
-          <div style="font-family:'Spectral',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:12px;">Family &amp; faith</div>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;">The people I love, and a faith that keeps me grounded and grateful.</p>
-        </div>
-        <div style="background:var(--bg);padding:32px 28px;">
-          <div style="font-family:'Spectral',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:12px;">Tinkering</div>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;">There's always one half-finished side project, deep in something brand new.</p>
-        </div>
+        <sc-for list="{{ beyond }}" as="b">
+          <div style="background:var(--bg);padding:32px 28px;">
+            <div style="font-family:'Spectral',serif;font-style:italic;font-size:21px;color:var(--gold);margin-bottom:12px;">{{ b.title }}</div>
+            <p style="font-size:14.5px;line-height:1.7;color:var(--muted);font-weight:300;margin:0;"><sc-for list="{{ b.body }}" as="seg"><sc-if value="{{ seg.plain }}">{{ seg.text }}</sc-if><sc-if value="{{ seg.hl }}"><span style="color:var(--text);">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.url }}"><a href="{{ seg.url }}" target="_blank" rel="noopener noreferrer" class="inline-link">{{ seg.text }}</a></sc-if></sc-for></p>
+          </div>
+        </sc-for>
       </div>
     </section>
 
@@ -510,25 +409,242 @@
       <h2 data-reveal data-reveal-words data-reveal-delay="80" style="font-family:'Spectral',serif;font-weight:300;font-size:clamp(32px,5.4vw,68px);line-height:1.06;letter-spacing:-0.015em;margin:0 0 26px;color:var(--text);">You made it to the bottom. Let's be <em style="font-style:italic;color:var(--gold);">friends</em>.</h2>
       <p data-reveal data-reveal-delay="160" style="font-size:clamp(16px,1.4vw,19px);line-height:1.7;color:var(--muted);font-weight:300;margin:0 auto 42px;max-width:52ch;">Whether you've got a role, a hard problem worth solving, or just want to discuss the best way to cook potatoes, say something. Thanks for reading this far. Genuinely, it means a lot.</p>
       <div data-reveal data-reveal-delay="240" style="display:flex;justify-content:center;margin-bottom:34px;">
-        <a href="mailto:rustadadam@gmail.com" style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;font-weight:500;color:var(--bg);background:var(--gold);padding:16px 36px;border-radius:100px;text-decoration:none;transition:transform .35s ease, box-shadow .35s ease;box-shadow:0 10px 36px rgba(var(--glow),0.22);" style-hover="transform:translateY(-2px);box-shadow:0 16px 46px rgba(var(--glow),0.34)">Send me an email →</a>
+        <a href="mailto:{{ links.email }}" style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;font-weight:500;color:var(--bg);background:var(--gold);padding:16px 36px;border-radius:100px;text-decoration:none;transition:transform .35s ease, box-shadow .35s ease;box-shadow:0 10px 36px rgba(var(--glow),0.22);" style-hover="transform:translateY(-2px);box-shadow:0 16px 46px rgba(var(--glow),0.34)">Send me an email →</a>
       </div>
       <div data-reveal data-reveal-delay="320" style="display:flex;justify-content:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;">
-        <a href="https://www.linkedin.com/in/adam-rustad-a43a65299" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;transition:color .3s;" style-hover="color:var(--gold)">LinkedIn ↗</a>
-        <a href="https://github.com/rustadadam" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;transition:color .3s;" style-hover="color:var(--gold)">GitHub ↗</a>
-        <a href="https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;transition:color .3s;" style-hover="color:var(--gold)">Google Scholar ↗</a>
-        <span style="color:var(--faint);">Spanish Fork, Utah</span>
+        <sc-for list="{{ socials }}" as="s"><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;transition:color .3s;" style-hover="color:var(--gold)">{{ s.label }} ↗</a></sc-for>
+        <span style="color:var(--faint);">{{ location }}</span>
       </div>
     </section>
 
     <footer style="position:relative;border-top:1px solid var(--line);padding:34px clamp(20px,6vw,80px);max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
       <span style="font-family:'Spectral',serif;font-size:17px;color:var(--text);">Adam Rustad</span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--faint);">Made with gratitude in Utah · © 2026</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--faint);">Made with gratitude in Utah · © {{ year }}</span>
     </footer>
 
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100vh&quot;},&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Warm Cosmos&quot;,&quot;Cool Nebula&quot;,&quot;Golden Dawn&quot;],&quot;default&quot;:&quot;Warm Cosmos&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;emberDensity&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:480,&quot;min&quot;:0,&quot;max&quot;:900,&quot;step&quot;:10,&quot;tsType&quot;:&quot;number&quot;},&quot;enableParallax&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+// ══ SITE CONTENT ══════════════════════════════════════════════════════════
+// Every fact on the page lives here, and the markup renders from it, so a new
+// project, paper or job is one entry in one list. Counts shown on the page
+// (papers, work entries) are derived from these lists, so they can't drift.
+//
+// Text fields that need a highlight or an inline link are arrays of parts:
+// a plain string, { hl: 'text' } for brighter text, or { text, url } for a link.
+//
+// An entry with `draft: 'what is missing'` stays hidden on the live site.
+// Open the page with ?drafts in the address to see drafts, outlined.
+const LINKS = {
+  scholar:  'https://scholar.google.com/citations?user=ajI1Nl8AAAAJ&hl=en',
+  github:   'https://github.com/rustadadam',
+  linkedin: 'https://www.linkedin.com/in/adam-rustad-a43a65299',
+  email:    'rustadadam@gmail.com',
+};
+
+const SITE = {
+  location: 'Spanish Fork, Utah',
+  socials: [
+    { label: 'LinkedIn',       url: LINKS.linkedin },
+    { label: 'GitHub',         url: LINKS.github },
+    { label: 'Google Scholar', url: LINKS.scholar },
+  ],
+
+  featured: [
+    {
+      name: 'LumiTube', role: 'co-founder · product',
+      image: 'assets/lumitube_logo.webp', alt: 'LumiTube',
+      frameStyle: 'background:#ffe4be;', imgStyle: 'width:78%;max-width:340px;height:auto;',
+      blurb: ['An AI-powered video platform that gave families a safe place to watch. It was live on iOS and Android for ', { hl: 'about a year and a half' }, ", with content filtering that adapted to each family's values. The apps have since been taken down."],
+      tags: ['Flutter', 'AI filtering', 'Ranking', 'Analytics'],
+      links: [{ label: 'See the LumiTube site', url: 'https://lumitube.vercel.app/landing.html' }],
+    },
+    {
+      name: 'SoundScribe Pro', role: 'founder · product',
+      image: 'assets/SoundScribePro.webp', alt: 'SoundScribe Pro',
+      frameStyle: 'background:#f0ebe0;padding:24px;', imgStyle: 'width:100%;height:100%;object-fit:contain;',
+      blurb: ['An audiobook studio that gives a story its voice. It automates narration, mastering, and distribution-ready output, turning weeks of work into hours and saving authors about ', { hl: '$7,050 a book' }, '. I used it on my own book, which felt like the ultimate dogfooding.'],
+      tags: ['AWS', 'Google Cloud', 'Python · NLP', 'Stripe'],
+      links: [
+        { label: 'soundscribepro.com', url: 'https://www.soundscribepro.com' },
+        { label: 'Watch demo',         url: 'https://youtu.be/d8dV8O6ch9c' },
+        { label: 'Original pipeline',  url: 'https://github.com/rustadadam/SoundScribe' },
+      ],
+    },
+    {
+      name: 'SafeSocial', role: 'lead · computer vision',
+      image: 'assets/banner.webp', alt: 'SafeSocial',
+      frameStyle: 'background:#eeeae4;padding:28px;', imgStyle: 'width:100%;height:100%;object-fit:contain;',
+      blurb: ['A Chrome extension that filters explicit content out of social feeds in real time, all in the browser, so nothing personal ever leaves your machine. High accuracy, almost no overhead, and a UX you forget is even there. I led the team that built it.'],
+      tags: ['TensorFlow.js', 'On-device CV', 'Privacy-first'],
+      links: [
+        { label: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safe-social/jdacdndepggbdjbknoncakkgbbhfoccm' },
+        { label: 'Watch demo',       url: 'https://youtu.be/slG7xXj4rG4' },
+      ],
+    },
+    {
+      name: 'Manifold Alignment — MASH & SPUD', role: 'research · author',
+      image: 'assets/roasted-potatoes-with-herbs.webp', alt: 'MASH & SPUD — manifold alignment',
+      frameStyle: 'background:#0a0807;', imgStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;',
+      caption: 'cross-domain structure discovery',
+      blurb: ["Algorithms I built and benchmarked for finding shared structure across very different datasets, the kind of problem that shows up everywhere from neuroscience to finance. Published, peer-reviewed, and released with Professor Rhodes as open-source code so others can build on it. Yes, they're named after potato dishes. No, I will not be taking questions about that."],
+      tags: ['Python', 'Manifold learning', 'Open source'],
+      links: [
+        { label: 'View on GitHub', url: 'https://github.com/rustadadam/mashspud' },
+        { label: 'Talk',           url: 'https://youtu.be/NrNHT1rozHk' },
+      ],
+    },
+  ],
+
+  cards: [
+    {
+      file: '~/side-projects/free-party-games', name: 'Free Party Games',
+      blurb: ['Party games for a room full of friends. One screen becomes the TV, everyone plays on their phones, and nobody installs or pays for anything. A room holds up to ', { hl: '30 players' }, ', and it runs on Cloudflare Workers.'],
+      link: { label: 'Play it', url: 'https://free-party-games.mustard-games.workers.dev/' },
+    },
+    {
+      file: '~/side-projects/folio', name: 'Folio',
+      blurb: ['Photograph the pages of a handwritten journal and Folio reads the handwriting, works out which entry belongs to which day, and makes the whole journal searchable. It can read entries aloud and export a PDF ready for FamilySearch.'],
+    },
+    {
+      file: '~/writing/legacy-of-the-lost.md', name: 'Legacy of the Lost',
+      blurb: ['My fantasy novel, now being prepared for Kindle and paperback.'],
+    },
+    {
+      file: '~/research/leland.ipynb', name: 'Leland Coaching Models',
+      blurb: ['Talent-matching models blending profile embeddings, ensembles, and an LLM-assisted network — reaching ', { hl: '89% F1' }, ' and ', { hl: '99% recall' }, '.'],
+      link: { label: 'joinleland.com', url: 'https://www.joinleland.com/' },
+    },
+    {
+      file: '~/research/twin-ae.py', name: 'Twin Autoencoders',
+      blurb: ["A published method for extending aligned embeddings, applied to graph alignment and data fusion, including work with neuroscientists on Alzheimer's."],
+      link: { label: 'View on GitHub', url: 'https://github.com/JakeSRhodesLab/TwinAE-MA' },
+    },
+    {
+      file: '~/side-projects/chess.ws', name: 'Client-to-Client Chess',
+      blurb: ['Real-time multiplayer chess over WebSocket with move validation and SQL persistence, so a game survives a dropped connection and picks up right where it left off.'],
+      link: { label: 'View on GitHub', url: 'https://github.com/rustadadam/chess' },
+    },
+  ],
+
+  // Newest first. `peerReviewed: false` keeps a paper out of the count in the heading and stats.
+  // A paper without a url links to the Google Scholar profile.
+  papers: [
+    { year: 2026, venue: 'ACDSA',       peerReviewed: true, title: 'The Generalized Proximity Forest',
+      url: 'https://arxiv.org/abs/2511.19487' },
+    { year: 2025, venue: 'ICDM',        peerReviewed: true, title: 'Guided Manifold Alignment with Geometry-Regularized Twin Autoencoders',
+      url: 'https://arxiv.org/abs/2509.22913v1' },
+    { year: 2025, venue: 'ICMLA',       peerReviewed: true, title: 'Label-Guided Imputation via Forest-Based Proximities for Improved Time-Series Classification',
+      url: 'https://arxiv.org/pdf/2509.22919' },
+    { year: 2025, venue: 'SampTA',      peerReviewed: true, title: 'Enabling Out-of-Sample Extension in Semi-Supervised Manifold Alignment' },
+    { year: 2024, venue: 'IEEE BigData', peerReviewed: true, title: 'Random Forest-Supervised Manifold Alignment',
+      url: 'https://arxiv.org/abs/2411.15179v1' },
+    { year: 2024, venue: 'ICMLA',       peerReviewed: true, title: 'Graph Integration for Diffusion-Based Manifold Alignment',
+      url: 'https://arxiv.org/abs/2410.22978v1' },
+  ],
+
+  // Newest first. The first PATH_VISIBLE entries show; the rest sit behind "See full story".
+  path: [
+    {
+      type: 'init', scope: 'phd', when: 'fall 2026 — now',
+      title: 'Ph.D. Computer Science — Brigham Young University',
+      blurb: 'Started in fall 2026, working with Dr. Crandall on when people should trust AI advice, and how they decide whether to rely on it.',
+    },
+    {
+      type: 'job', scope: 'axo', when: 'may 2026 — sept 2026',
+      title: 'Founding Software Engineer — Axo Ventures',
+      blurb: 'Joined as the first engineer, building the product from the ground up. Alongside an ex-Google engineer, we built a CRM for orthotics and prosthetics clinics, from an AI fax-intake pipeline to HIPAA-compliant patient reminders. The right software here genuinely changes patient outcomes.',
+      link: { label: 'axoventures.co', url: 'https://www.axoventures.co/' },
+    },
+    { type: 'ship', scope: 'lumitube', when: '2025 — may 2026', title: 'Co-Founder & Technical Lead — LumiTube',
+      blurb: "Took an idea to shipping apps on iOS and Android, building the AI filtering, ranking, and parental controls, and learning what it really takes to put something into families' hands." },
+    { type: 'job', scope: 'nof1', when: 'summer 2025', title: 'AI Engineer Intern — N of 1 AI',
+      blurb: 'Built agentic workflows from the ground up, end-to-end pipelines that automated complex tasks and integrated tools for reliable autonomy.' },
+    { type: 'ship', scope: 'soundscribe', when: 'july 2025', title: 'Launched SoundScribe Pro',
+      blurb: 'A full service that takes a manuscript and turns it into a complete audiobook. A dream for hobbyist authors like me!' },
+    { type: 'join', scope: 'sandbox', when: 'sept 2024 — 2026', title: 'Sandbox Innovator — BYU',
+      blurb: "Accepted into BYU's premier entrepreneurship program. Mentors pushed me to turn ideas into real ventures, and I got to build alongside people who genuinely cared about the work." },
+    { type: 'job', scope: 'research', when: 'jan 2024 — 2026', title: 'ML Research Assistant — BYU',
+      blurb: 'Joined a machine-learning research group focused on manifold alignment. Designed experiments, ran analysis, and started publishing.' },
+    { type: 'job', scope: 'allset', when: 'nov 2023 — feb 2024', title: 'Research Intern — Allset',
+      blurb: 'Developed AI-driven product concepts and worked directly with local businesses to understand problems worth solving.' },
+    { type: 'serve', scope: 'mission', when: '2021 — 2023', title: 'Two Years of Service',
+      blurb: 'Volunteered as a missionary, helping lead and organize the efforts of eighty others. Seventy-hour weeks taught me more about people, patience, and gratitude than anything before or since.' },
+    { type: 'init', scope: 'byu', when: '2021 — june 2026', title: 'B.S. Computer Science — Brigham Young University',
+      blurb: "Graduated June 2026. 3.92 GPA, Dean's List, with minors in Mathematics and Entrepreneurship, the foundation under everything else here." },
+  ],
+
+  // Work under way, shown without results. Empty for now; the "in progress"
+  // block under the papers appears as soon as this has an entry.
+  inProgress: [],
+
+  beyond: [
+    { title: 'Reading', body: ["If you're like me, you get lost in hobbits and Jedi. I love it enough to write ", { text: 'my own tale', url: 'https://www.amazon.com/stores/Adam-George-Rustad/author/B07PS8647G' }, '.'] },
+    { title: 'The outdoors',    body: ['A trail deep in the mountains is a good reminder of how much beauty God put here.'] },
+    { title: 'Family & faith',  body: ['The people I love, and a faith that keeps me grounded and grateful.'] },
+    { title: 'Tinkering',       body: ["There's always one half-finished side project, deep in something brand new."] },
+  ],
+};
+
+const CAREER_START = new Date(2023, 9, 1); // October 2023, the first role on the path
+const PAPERS_VISIBLE = 3;
+const PATH_VISIBLE = 4;
+const SHOW_DRAFTS = /[?&]drafts\b/.test(window.location.search);
+const NUMBER_WORDS = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+
+// Hides drafts on the live site and marks them when previewing with ?drafts.
+const live = list => list
+  .filter(x => SHOW_DRAFTS || !x.draft)
+  .map(x => ({ ...x, draftClass: x.draft ? 'is-draft' : '' }));
+
+// Turns a text field (string or array of parts) into parts the template can render.
+const rich = parts => [].concat(parts).map(p =>
+  typeof p === 'string' ? { text: p, plain: true }
+  : p.hl              ? { text: p.hl, hl: true }
+  :                     { text: p.text, url: p.url });
+
+// Content prepared once for rendering; only the show-more lists depend on state.
+const VIEW = (() => {
+  const featured = live(SITE.featured).map((p, i, all) => ({
+    ...p,
+    blurb: rich(p.blurb),
+    direction: i % 2 ? 'row-reverse' : 'row',
+    marginBottom: i === all.length - 1 ? '10px' : 'clamp(70px,9vh,120px)',
+    links: p.links.map((l, j) => ({ ...l, cls: j === 0 ? 'link-primary' : 'link-secondary' })),
+  }));
+  const cards = live(SITE.cards).map(c => ({ ...c, blurb: rich(c.blurb) }));
+  const papers = live(SITE.papers).map(p => ({ ...p, url: p.url || LINKS.scholar }));
+  const paperCount = papers.filter(p => p.peerReviewed).length;
+  const path = live(SITE.path);
+  return {
+    featured, cards, papers, path,
+    workCount: featured.length + cards.length,
+    paperCount,
+    paperCountWord: NUMBER_WORDS[paperCount] || String(paperCount),
+    pathTop: path.slice(0, PATH_VISIBLE),
+    pathMore: path.slice(PATH_VISIBLE).map((e, i, all) => ({ ...e, marginBottom: i === all.length - 1 ? '0' : '40px' })),
+    inProgress: live(SITE.inProgress),
+    hasInProgress: live(SITE.inProgress).length > 0,
+    beyond: SITE.beyond.map(b => ({ ...b, body: rich(b.body) })),
+    socials: SITE.socials,
+    location: SITE.location,
+    links: LINKS,
+    year: new Date().getFullYear(),
+    yearsExperience: (() => {
+      const now = new Date();
+      const months = (now.getFullYear() - CAREER_START.getFullYear()) * 12 + now.getMonth() - CAREER_START.getMonth();
+      return Math.max(1, Math.floor(months / 12));
+    })(),
+  };
+})();
+
+// Papers currently on screen; the last one shown closes the list with a rule.
+const papersShown = showAll => {
+  const shown = showAll ? VIEW.papers : VIEW.papers.slice(0, PAPERS_VISIBLE);
+  return shown.map((p, i) => ({ ...p, rowStyle: i === shown.length - 1 ? 'border-bottom:1px solid var(--line);' : '' }));
+};
+
 class Component extends DCLogic {
   renderVals(){
     if(!this._dots) this._dots=[null,null,null,null];
@@ -543,12 +659,16 @@ class Component extends DCLogic {
       dot1Ref:       el => { this._dots[1]=el; },
       dot2Ref:       el => { this._dots[2]=el; },
       dot3Ref:       el => { this._dots[3]=el; },
-      showAllResearch: !!this.state.showAllResearch,
-      toggleResearch:  () => this.setState({ showAllResearch: !this.state.showAllResearch }),
-      researchBtnText: this.state.showAllResearch ? 'Show less ↑' : 'See 3 more ↓',
-      showAllPath:     !!this.state.showAllPath,
-      togglePath:      () => this.setState({ showAllPath: !this.state.showAllPath }),
-      pathBtnText:     this.state.showAllPath ? 'Show less ↑' : 'See full story ↓',
+      ...VIEW,
+      papersShown:      papersShown(!!this.state.showAllResearch),
+      hasMorePapers:    VIEW.papers.length > PAPERS_VISIBLE,
+      researchExpanded: String(!!this.state.showAllResearch),
+      toggleResearch:   () => this.setState({ showAllResearch: !this.state.showAllResearch }),
+      researchBtnText:  this.state.showAllResearch ? 'Show less ↑' : 'See ' + (VIEW.papers.length - PAPERS_VISIBLE) + ' more ↓',
+      showAllPath:      !!this.state.showAllPath,
+      pathExpanded:     String(!!this.state.showAllPath),
+      togglePath:       () => this.setState({ showAllPath: !this.state.showAllPath }),
+      pathBtnText:      this.state.showAllPath ? 'Show less ↑' : 'See full story ↓',
     };
   }
 
@@ -664,9 +784,9 @@ class Component extends DCLogic {
   // palette definitions shared by both apply + lerp
   _palettes(){
     return {
-      'Warm Cosmos':{bg:[13,11,9],   bg2:[22,18,14], text:[243,236,225],muted:[168,150,131],faint:[111,101,85], gold:[230,178,92], rose:[224,135,107],glow:[230,178,92]},
-      'Cool Nebula': {bg:[8,10,15],   bg2:[15,19,27], text:[233,237,245],muted:[139,148,168],faint:[86,96,122],  gold:[143,182,232],rose:[167,155,236],glow:[143,182,232]},
-      'Golden Dawn': {bg:[14,10,6],   bg2:[26,19,11], text:[246,238,222],muted:[182,161,129],faint:[122,103,72], gold:[241,192,105],rose:[239,159,111],glow:[241,192,105]},
+      'Warm Cosmos':{bg:[13,11,9],   bg2:[22,18,14], text:[243,236,225],muted:[168,150,131],faint:[133,121,102], gold:[230,178,92], rose:[224,135,107],glow:[230,178,92]},
+      'Cool Nebula': {bg:[8,10,15],   bg2:[15,19,27], text:[233,237,245],muted:[139,148,168],faint:[109,122,155], gold:[143,182,232],rose:[167,155,236],glow:[143,182,232]},
+      'Golden Dawn': {bg:[14,10,6],   bg2:[26,19,11], text:[246,238,222],muted:[182,161,129],faint:[142,119,84], gold:[241,192,105],rose:[239,159,111],glow:[241,192,105]},
     };
   }
 
@@ -1259,22 +1379,21 @@ class Component extends DCLogic {
 
 // ── Live stats ──────────────────────────────────────────────────────────────
 (function(){
-  // Years of experience: started October 2023
-  const start  = new Date(2023, 9, 1); // Oct = month index 9
-  const now    = new Date();
-  const months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-  const yrsEl  = document.getElementById('yrs-exp');
-  if (yrsEl) yrsEl.textContent = Math.floor(months / 12) + 1;
-
-  // GitHub total commits (public + private) via Netlify function (token stays server-side)
+  // GitHub total commits (public + private) via Netlify function (token stays server-side).
+  // If the function or its token is missing, hide the stat rather than leave "…" on screen.
+  const hideCommits = () => {
+    const el = document.getElementById('gh-commits');
+    if (el && el.parentElement) el.parentElement.style.display = 'none';
+  };
   fetch('/.netlify/functions/github-stats')
     .then(r => r.ok ? r.json() : null)
     .then(data => {
       const el = document.getElementById('gh-commits');
-      if (!el || typeof data?.total !== 'number') return;
+      if (!el) return;
+      if (typeof data?.total !== 'number') return hideCommits();
       el.textContent = data.total.toLocaleString();
     })
-    .catch(err => console.error('gh-commits fetch failed:', err));
+    .catch(hideCommits);
 
   console.log('%cHey, thanks for popping the hood.', 'color:#e6b25c;font-family:monospace;font-size:14px;');
   console.log('%cIf you\'re reading this in devtools, we\'d probably get along. rustadadam@gmail.com', 'color:#a89683;font-family:monospace;font-size:12px;');
